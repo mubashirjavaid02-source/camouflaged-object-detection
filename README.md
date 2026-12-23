@@ -1,24 +1,24 @@
-# camouflaged-object-detection
-Camouflaged Object Detection using PyTorch and U-Net
 # Camouflaged Object Detection - U-Net Baseline
 
-Simple U-Net baseline in PyTorch for camouflaged object detection on the CHAMELEON dataset (76 images).
+Simple U-Net baseline in PyTorch for camouflaged object detection on the CAMO dataset.
 
 ## Setup
 pip install -r requirements.txt
 
 ## Dataset
-CHAMELEON (images + ground-truth masks), 80/20 train/val split.
+CAMO: 1000 training images with ground-truth masks, split 80/20 (800 train, 200 validation).
 
 ## Train
-python train.py --img_dir <path/to/Imgs> --mask_dir <path/to/GT> --epochs 100
+python train.py --img_dir <path/to/Images/Train> --mask_dir <path/to/GT> --epochs 30
 
-## Results
-- Best validation IoU: X.XX
-- Dice: X.XX | MAE: X.XX
+## Results (validation, best epoch 30/30)
+- IoU: 0.3694
+- Dice: 0.5117
+- MAE: 0.1949
 - Model: outputs/unet_best.pth
 - Logs: outputs/train.log, outputs/metrics.csv
 
 ## Sample prediction
 ![sample](outputs/sample_prediction.png)
+
 (left: input, middle: ground truth, right: prediction)
